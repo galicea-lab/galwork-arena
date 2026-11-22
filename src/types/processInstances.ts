@@ -1,3 +1,4 @@
+import type { ProcessRolloutRead, UsageMode } from './rollouts';
 /**
  * Process Instances types based on OpenAPI specification
  */
@@ -45,6 +46,9 @@ export interface ProcessInstanceRead {
   parent_task_id?: string | null;
   // 2026-11-13: krok systemowy (np. podpis w Signius) czeka - kolejne sprawdzenie
   next_wakeup_at?: string | null;
+  /** 2026-11-17: tryb użycia obiegu w chwili startu sprawy (null = bez wdrożenia) */
+  usage_mode?: UsageMode | null;
+  rollout?: ProcessRolloutRead | null;
 }
 
 export interface PageProcessInstanceRead {

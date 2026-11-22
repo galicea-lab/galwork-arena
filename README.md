@@ -3,8 +3,8 @@ Aplikacja: Galwork-arena
 
 Zastosowanie: portal dewelopera i administratora
 
-wersja beta v0.1.3
-wymaga galwork-hub w wersji min. v0.1.3
+wersja beta v0.1.4
+wymaga galwork-hub w wersji min. v0.1.4
 
 Dokumentacja: https://galwork.net
 

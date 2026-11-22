@@ -4,7 +4,7 @@ import { LoginPage, KeycloakConfig, keycloakConfig } from '@galicea-lab/nextjs-k
 
 let keycloakConfig_my: KeycloakConfig =
 {
-  keycloak : 'https://login.e-talar.com/realms/transmem',
+  keycloak : 'https://login.e-talar.com/realms/galwork',
   keycloak_client : 'transmem',
 };
 
