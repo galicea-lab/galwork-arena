@@ -24,6 +24,12 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
+    # konfiguracja per instalacja - zawsze świeża (zmiana ARENA_* + restart)
+    location = /config.js {
+        add_header Cache-Control "no-store";
+        try_files $uri =404;
+    }
+
     # `output: 'export'` + trailingSlash:true -> pliki *.../index.html.
     location / {
         try_files $uri $uri/ $uri.html =404;

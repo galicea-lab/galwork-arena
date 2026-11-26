@@ -23,8 +23,10 @@ RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=false \
 COPY galwork-arena/ ./
 
 ARG NEXT_PUBLIC_API_URL=""
-ARG NEXT_PUBLIC_KEYCLOAK_URL
-ARG NEXT_PUBLIC_KEYCLOAK_CLIENT
+# Opcjonalne wartości domyślne wklejane w bundle; w instalacjach nadpisują je
+# ARENA_* z docker-compose (config.js przy starcie kontenera).
+ARG NEXT_PUBLIC_KEYCLOAK_URL=""
+ARG NEXT_PUBLIC_KEYCLOAK_CLIENT=""
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL} \
     NEXT_PUBLIC_KEYCLOAK_URL=${NEXT_PUBLIC_KEYCLOAK_URL} \
     NEXT_PUBLIC_KEYCLOAK_CLIENT=${NEXT_PUBLIC_KEYCLOAK_CLIENT}
@@ -36,6 +38,8 @@ FROM nginx:1.27-alpine AS runtime
 
 COPY galwork-arena/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /build/galwork-arena/out /usr/share/nginx/html
+# config.js generowany przy starcie z ARENA_* (konfiguracja per instalacja)
+COPY --chmod=755 galwork-arena/nginx/40-arena-config.sh /docker-entrypoint.d/40-arena-config.sh
 
 EXPOSE 80
 
